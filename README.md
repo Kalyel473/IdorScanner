@@ -2,12 +2,6 @@
 
 **Ferramenta educacional para demonstrar — visualmente e em tempo real — como funciona a vulnerabilidade IDOR (*Insecure Direct Object Reference*).**
 
-Feita para o canal **Cybersegurança na Prática**. O projeto traz um **alvo vulnerável proposital** (laboratório) e um **scanner cinematográfico** que explora a falha contra esse alvo, tudo em `localhost`.
-
-> IDOR é uma das faces do **A01:2021 – Broken Access Control**, o risco **nº 1** do OWASP Top 10.
-
----
-
 ## ⚠️ Aviso legal (leia antes de usar)
 
 Esta ferramenta é **material educacional** para ser usada **exclusivamente** contra alvos que **você controla** (localhost, redes privadas) **ou** alvos para os quais você tem **autorização explícita e por escrito** (ex.: contrato de pentest).
@@ -86,39 +80,7 @@ O scanner vai varrer os IDs de 1 a 50 e, como o endpoint é vulnerável, vai **v
 
 ---
 
-## 🎬 Roteiro sugerido para gravar o vídeo
 
-1. **Abra o módulo educacional** (explica IDOR antes da prática):
-   ```bash
-   python idor_scanner.py --explicar
-   ```
-
-2. **Suba o alvo** no Terminal 1:
-   ```bash
-   python target_app.py
-   ```
-
-3. **Mostre a falha "na mão"** (opcional, ótimo plano): abra no navegador
-   `http://127.0.0.1:5000/api/usuario/1`, depois troque para `/2`, `/3`...
-   e mostre que os dados de qualquer um aparecem.
-
-4. **Rode o scanner no modo cinematográfico** (delays + exporta relatório):
-   ```bash
-   python idor_scanner.py --url http://127.0.0.1:5000/api/usuario/ --inicio 1 --fim 50 --meu-id 1 --dramatic --export
-   ```
-   Essa é a cena de "extração" — perfeita para os primeiros segundos do vídeo e para a thumbnail (CPFs e saldos altos vazando).
-
-5. **Mostre o "antes e depois"**: aponte o scanner para o endpoint **corrigido**.
-   Agora ele só consegue ver o próprio usuário e o vazamento **desaparece**:
-   ```bash
-   python idor_scanner.py --url http://127.0.0.1:5000/api/usuario-seguro/ --inicio 1 --fim 50 --token token-1 --meu-id 1
-   ```
-   Resultado: status **403** para todos os outros IDs → painel verde "nenhum vazamento".
-
-6. **Abra o relatório HTML** gerado (`relatorio_idor.html`) para fechar o vídeo
-   com um resumo visual dark/hacker.
-
----
 
 ## 🧰 Referência das flags do scanner
 
